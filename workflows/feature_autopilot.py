@@ -104,7 +104,8 @@ Report exact file paths, existing API endpoints, schema gaps, and CSS/state pitf
         visual_task = agent(
             f"""Open {live_url} in the browser and inspect flows related to: "{goal}".
 Check BOTH mobile viewport (390x844) and desktop viewport (1440x900).
-Report concrete layout glitches, horizontal overflow, unreadable button states, broken images, empty-category dead ends, or console errors.""",
+Report concrete layout glitches, horizontal overflow, unreadable button states, broken images, empty-category dead ends, or console errors.
+CRITICAL: Even if Chrome remote debugging (port 9222) fails, ALWAYS call `finish` recording the connection error in `console_or_network_errors`.""",
             schema={
                 "type": "object",
                 "properties": {
@@ -117,10 +118,18 @@ Report concrete layout glitches, horizontal overflow, unreadable button states, 
             role="Visual & Mobile Inspector",
             type_name="browser",
         )
-        intent_res, bench_res, code_res, visual_findings = await parallel(
-            [intent_task, benchmark_task, codebase_task, visual_task],
+        intent_res, bench_res, code_res = await parallel(
+            [intent_task, benchmark_task, codebase_task],
             lambda t: t,
         )
+        try:
+            visual_findings = await visual_task
+        except Exception as exc:
+            visual_findings = {
+                "mobile_issues": [],
+                "desktop_issues": [],
+                "console_or_network_errors": [f"Browser pass unavailable: {exc}"],
+            }
     else:
         intent_res, bench_res, code_res = await parallel(
             [intent_task, benchmark_task, codebase_task],
