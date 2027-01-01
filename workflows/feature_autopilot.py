@@ -17,7 +17,7 @@ if not goal:
 live_url = (args.get("live_url") or "").strip()
 domain = (args.get("domain") or "consumer web/mobile storefront + operations console").strip()
 execute = bool(args.get("execute", False))
-max_tokens = int(args.get("max_tokens") or 450_000)
+max_tokens = int(args.get("max_tokens") or 1_500_000)
 
 
 async def run_autopilot(scope):

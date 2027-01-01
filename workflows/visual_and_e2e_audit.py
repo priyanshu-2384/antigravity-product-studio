@@ -8,13 +8,13 @@ Args:
   base_url (str): Deployed web URL (e.g. "https://www.societyfarms.in")
   api_url (str, optional): Backend base URL (e.g. "https://societyfarms.onrender.com/api/v1")
   include_browser (bool, optional): Also run live Chrome DevTools pass when port 9222 is active (default False)
-  max_tokens (int, optional): Budget cap (default 300000)
+  max_tokens (int, optional): Budget cap including cache_read_tokens (default 1500000)
 """
 
 base_url = (args.get("base_url") or "https://www.societyfarms.in").rstrip("/")
 api_url = (args.get("api_url") or "https://societyfarms.onrender.com/api/v1").rstrip("/")
 include_browser = bool(args.get("include_browser", False))
-max_tokens = int(args.get("max_tokens") or 300_000)
+max_tokens = int(args.get("max_tokens") or 1_500_000)
 
 AUDIT_DOMAINS = [
     {
@@ -63,7 +63,7 @@ Instructions:
 {d['focus'].format(api_url=api_url, base_url=base_url)}
 
 Rules:
-- Read real files in the active workspace and optionally run safe read-only HTTP checks (curl.exe) on public endpoints.
+- Read real files in the active workspace to verify every claim factually.
 - Report ONLY verified issues with exact file paths, line numbers/symbols, and observed behavior. Never invent issues or break working features.
 - Also note what is ALREADY working well so fixes preserve existing behavior.
 - You MUST call `finish` with the structured JSON result.""",
@@ -79,7 +79,7 @@ Rules:
                 "required": ["domain", "working_well", "p0_bugs", "p1_ux_and_edge_cases", "target_files"],
             },
             role=d["name"],
-            type_name="self",
+            type_name="research",
             model="flash",
         ),
     )
