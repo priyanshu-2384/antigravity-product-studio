@@ -1,0 +1,19 @@
+{
+  "name": "antigravity-product-studio",
+  "displayName": "Antigravity Product Studio",
+  "version": "1.0.0",
+  "description": "Autonomous product architect, market benchmark researcher, internal screenshot-to-spec prompt generator, and E2E verification system for web, mobile, backend, and ERP apps.",
+  "author": {
+    "name": "Priyanshu Chaudhary"
+  },
+  "homepage": "https://github.com/priyanshu-2384/antigravity-product-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/priyanshu-2384/antigravity-product-studio"
+  },
+  "suggestedPrompts": [
+    "Research competitors, audit our current flow visually on mobile (390px) and desktop, and upgrade it end-to-end",
+    "Run visual_and_e2e_audit.py across our live storefront and admin console and prioritize every P0/P1 fix",
+    "Decode this brief operator feedback into a complete spec and verify the fix against real database and UI behavior"
+  ]
+}
