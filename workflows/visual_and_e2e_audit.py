@@ -14,15 +14,15 @@ Args:
 base_url = (args.get("base_url") or "https://www.societyfarms.in").rstrip("/")
 api_url = (args.get("api_url") or "https://societyfarms.onrender.com/api/v1").rstrip("/")
 include_browser = bool(args.get("include_browser", False))
-max_tokens = int(args.get("max_tokens") or 1_500_000)
+max_tokens = int(args.get("max_tokens") or 5_000_000)
 
-AUDIT_DOMAINS = [
+AUDIT_DOMAINS = args.get("domains") or [
     {
         "name": "Customer Storefront, Search & Cart (Web + Mobile 390px)",
         "focus": (
-            "Inspect Home/Category/Search/ProductDetail/Cart routes in apps/web/src (components, hooks, index.css) "
-            "plus live GET {api_url}/products, /categories, /banners, /home-sections. Look for empty categories/sections, "
-            "card layout shifts on mobile 390px, search relevance gaps, missing error/empty states, slow queries, or unguarded UX friction."
+            "Inspect Home/Category/Search/ProductDetail/Cart routes in apps/web/src "
+            "(HomeSections, CategoryView, SearchRoute, ProductCard, index.css). Look for empty categories/sections, "
+            "card layout shifts on mobile 390px, search relevance gaps, missing error/empty states, or broken UX."
         ),
     },
     {
@@ -62,9 +62,9 @@ API URL: {api_url}
 Instructions:
 {d['focus'].format(api_url=api_url, base_url=base_url)}
 
-Rules:
-- Read real files in the active workspace to verify every claim factually.
-- Report ONLY verified issues with exact file paths, line numbers/symbols, and observed behavior. Never invent issues or break working features.
+Efficiency & Output Rules:
+- Use at most 6-8 targeted searches/reads on key files, then immediately synthesize and call `finish`.
+- Report ONLY verified issues with exact file paths, line numbers/symbols, and observed behavior.
 - Also note what is ALREADY working well so fixes preserve existing behavior.
 - You MUST call `finish` with the structured JSON result.""",
             schema={
@@ -80,7 +80,7 @@ Rules:
             },
             role=d["name"],
             type_name="research",
-            model="flash",
+            model="flash_lite",
         ),
     )
 
